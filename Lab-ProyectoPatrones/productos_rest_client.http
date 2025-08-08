@@ -1,0 +1,100 @@
+### Variables de entorno
+@baseUrl = http://localhost:8000
+
+### ===== PRODUCTOS =====
+
+### 1. Crear un nuevo producto                                                                                                                         
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Laptop Gaming",
+    "descripcion": "Laptop para gaming con RTX 4060",
+    "precio": 1299.99,
+    "categoria": "Electrónicos"
+}
+
+### 2. Obtener todos los productos
+GET {{baseUrl}}/productos
+
+### 3. Obtener producto por ID
+GET {{baseUrl}}/productos/1
+
+### 4. Actualizar producto
+PUT {{baseUrl}}/productos/1
+Content-Type: application/json
+
+{
+    "nombre": "Laptop Gaming Pro",
+    "descripcion": "Laptop para gaming profesional con RTX 4060",
+    "precio": 1399.99,
+    "categoria": "Electrónicos"
+}
+
+### 5. Eliminar producto
+DELETE {{baseUrl}}/productos/1
+
+### ===== EJEMPLOS ADICIONALES =====
+
+### Crear producto de ejemplo 1
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Mouse Gaming RGB",
+    "descripcion": "Mouse inalámbrico con 16000 DPI y RGB",
+    "precio": 89.99,
+    "categoria": "Accesorios"
+}
+
+### Crear producto de ejemplo 2
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Monitor 27\" 4K",
+    "descripcion": "Monitor 4K con HDR y 144Hz",
+    "precio": 599.99,
+    "categoria": "Electrónicos"
+}
+
+### Crear producto de ejemplo 3
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Teclado Mecánico",
+    "descripcion": "Teclado mecánico con switches Cherry MX Blue",
+    "precio": 149.99,
+    "categoria": "Accesorios"
+}
+
+### Crear producto de ejemplo 4
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Auriculares Bluetooth",
+    "descripcion": "Auriculares inalámbricos con cancelación de ruido activa",
+    "precio": 199.99,
+    "categoria": "Audio"
+}
+
+### ===== PRUEBAS DE ERROR =====
+
+### Intentar obtener producto inexistente
+GET {{baseUrl}}/productos/999
+
+### Intentar actualizar producto inexistente
+PUT {{baseUrl}}/productos/999
+Content-Type: application/json
+
+{
+    "nombre": "Producto Inexistente",
+    "descripcion": "Este producto no existe",
+    "precio": 0.00,
+    "categoria": "Test"
+}
+
+### Intentar eliminar producto inexistente
+DELETE {{baseUrl}}/productos/999 

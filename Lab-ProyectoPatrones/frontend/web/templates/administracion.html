@@ -1,0 +1,73 @@
+<h2>Panel de Administración</h2>
+<div class="sub-navbar">
+    <a href="#" onclick="mostrarSubSeccion('administracion', 'dashboard')">Dashboard</a>
+    <a href="#" onclick="mostrarSubSeccion('administracion', 'usuarios-admin')">Usuarios</a>
+    <a href="#" onclick="mostrarSubSeccion('administracion', 'publicaciones')">Publicaciones</a>
+    <a href="#" onclick="mostrarSubSeccion('administracion', 'categorias')">Categorías</a>
+</div>
+
+<div id="administracion-dashboard" class="sub-seccion">
+    <h3>Dashboard</h3>
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h4>Total Usuarios</h4>
+            <span id="totalUsuarios">0</span>
+        </div>
+        <div class="stat-card">
+            <h4>Publicaciones Activas</h4>
+            <span id="publicacionesActivas">0</span>
+        </div>
+        <div class="stat-card">
+            <h4>Ventas del Mes</h4>
+            <span id="ventasMes">$0</span>
+        </div>
+        <div class="stat-card">
+            <h4>Usuarios Activos</h4>
+            <span id="usuariosActivos">0</span>
+        </div>
+    </div>
+    <button onclick="cargarDashboard()">Actualizar Dashboard</button>
+</div>
+
+<div id="administracion-usuarios-admin" class="sub-seccion">
+    <h3>Gestión de Usuarios</h3>
+    <button onclick="listarUsuariosAdmin()">Cargar Usuarios</button>
+    <div id="tablaUsuariosAdmin"></div>
+</div>
+
+<div id="administracion-publicaciones" class="sub-seccion">
+    <h3>Moderación de Publicaciones</h3>
+    <button onclick="listarPublicaciones()">Cargar Publicaciones</button>
+    <div id="tablaPublicaciones"></div>
+</div>
+
+<div id="administracion-categorias" class="sub-seccion">
+    <h3>Gestión de Categorías</h3>
+    <form id="formCategoria">
+        <input type="text" id="nombreCategoria" placeholder="Nombre de categoría" />
+        <textarea id="descripcionCategoria" placeholder="Descripción"></textarea>
+        <button type="submit">Crear Categoría</button>
+    </form>
+    <div id="listaCategorias"></div>
+</div>
+
+<div id="administracion-estadisticas" class="sub-seccion">
+    <h3>Estadísticas</h3>
+    <div class="filtros-estadisticas">
+        <select id="tipoEstadistica">
+            <option value="ventas">Ventas</option>
+            <option value="usuarios">Usuarios</option>
+            <option value="productos">Productos</option>
+            <option value="donaciones">Donaciones</option>
+        </select>
+        <select id="periodoEstadistica">
+            <option value="dia">Hoy</option>
+            <option value="semana">Esta Semana</option>
+            <option value="mes">Este Mes</option>
+            <option value="año">Este Año</option>
+        </select>
+        <button onclick="generarEstadisticas()">Generar</button>
+    </div>
+    <div id="resultadosEstadisticas"></div>
+</div>
+

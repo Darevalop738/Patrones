@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sistema de Gestión Integral</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor para la vista de Login -->
+    <div id="login-container" class="login-container">
+        <div class="login-card">
+            <h2>Iniciar Sesión</h2>
+            <p>Por favor, ingrese sus credenciales para continuar.</p>
+            <div id="login-form">
+                <input type="email" id="loginEmail" placeholder="Email" />
+                <input type="password" id="loginPassword" placeholder="Contraseña" />
+                <button onclick="loginUsuario()" class="btn-primario">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor principal de la aplicación (oculto por defecto) -->
+    <div id="app-container" style="display: none;">
+        <div class="navbar">
+            <div class="nav-links">
+                <a href="#" id="nav-comentarios" onclick="mostrarSeccion('comentarios')">Comentarios</a>
+                <a href="#" id="nav-productos" onclick="mostrarSeccion('productos')">Productos</a>
+                <a href="#" id="nav-usuarios" onclick="mostrarSeccion('usuarios')">Usuarios</a>
+                <a href="#" id="nav-administracion" onclick="mostrarSeccion('administracion')">Administración</a>
+                <a href="#" id="nav-reventa" onclick="mostrarSeccion('reventa')">Reventa</a>
+            </div>
+            
+            <div id="user-status" class="user-status">
+                <div id="user-info" class="user-info">
+                    <span id="userWelcome"></span>
+                    <button onclick="logout()" class="btn-secundario">Salir</button>
+                </div>
+            </div>
+        </div>
+
+        <main class="content-container">
+            <div id="comentarios" class="seccion"></div>
+            <div id="productos" class="seccion"></div>
+            <div id="usuarios" class="seccion"></div>
+            <div id="administracion" class="seccion"></div>
+            <div id="reventa" class="seccion"></div>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

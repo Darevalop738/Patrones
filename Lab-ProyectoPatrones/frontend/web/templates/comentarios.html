@@ -1,0 +1,33 @@
+<h2>Gestión de Comentarios</h2>
+<div class="sub-navbar">
+    <a href="#" onclick="mostrarSubSeccion('comentarios', 'crear')">Crear</a>
+    <a href="#" onclick="mostrarSubSeccion('comentarios', 'lista')">Lista</a>
+    <a href="#" onclick="mostrarSubSeccion('comentarios', 'acciones')">Acciones</a>
+</div>
+
+<div id="comentarios-crear" class="sub-seccion">
+    <h3>Crear Comentario</h3>
+    <form id="formComentario">
+        <textarea id="texto" placeholder="Comentario"></textarea>
+        <input type="text" id="email" placeholder="Correo del usuario" />
+        <input type="number" id="calificacion" placeholder="Calificación (1-5)" />
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+
+<div id="comentarios-lista" class="sub-seccion">
+    <h3>Lista de Comentarios</h3>
+    <ul id="listaComentarios"></ul>
+</div>
+
+<div id="comentarios-acciones" class="sub-seccion">
+    <h3>Buscar / Actualizar / Eliminar</h3>
+    <input type="text" id="idBuscar" placeholder="ID del comentario" />
+    <button onclick="buscarComentario()">Buscar</button>
+    <textarea id="textoAccion" placeholder="Comentario"></textarea>
+    <input type="text" id="emailAccion" placeholder="Correo del usuario" />
+    <input type="number" id="calificacionAccion" placeholder="Calificación (1-5)" />
+    <button onclick="actualizarComentario()">Actualizar</button>
+    <button onclick="eliminarComentario()">Eliminar</button>
+</div>
+

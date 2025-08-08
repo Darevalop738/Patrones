@@ -1,0 +1,60 @@
+<h2>Gestión de Usuarios</h2>
+<div class="sub-navbar">
+    <a href="#" onclick="mostrarSubSeccion('usuarios', 'registro')">Registro</a>
+    <a href="#" onclick="mostrarSubSeccion('usuarios', 'lista')">Lista</a>
+    <a href="#" onclick="mostrarSubSeccion('usuarios', 'perfil')">Mi Perfil</a>
+    <a href="#" onclick="mostrarSubSeccion('usuarios', 'historial')">Historial</a>
+</div>
+
+<div id="usuarios-registro" class="sub-seccion">
+    <h3>Registro de Usuario</h3>
+    <form id="formRegistro">
+        <input type="email" id="regEmail" placeholder="Email" required />
+        <input type="password" id="regPassword" placeholder="Contraseña" required />
+        <input type="text" id="regNombre" placeholder="Nombre completo" required />
+        <select id="regRol" required>
+            <option value="">Seleccionar rol</option>
+            <option value="COMPRADOR">Comprador</option>
+            <option value="VENDEDOR">Vendedor</option>
+            <option value="REVENDEDOR">Revendedor</option>
+            <option value="DONADOR">Donador</option>
+            <option value="ADMIN">Admin</option>
+        </select>
+        <input type="tel" id="regTelefono" placeholder="Teléfono" />
+        <textarea id="regDireccion" placeholder="Dirección"></textarea>
+        <button type="submit">Registrar Usuario</button>
+    </form>
+</div>
+
+<div id="usuarios-lista" class="sub-seccion">
+    <h3>Lista de Usuarios</h3>
+    <button onclick="listarUsuarios()">Cargar Usuarios</button>
+    <div id="listaUsuarios"></div>
+</div>
+
+<div id="usuarios-perfil" class="sub-seccion">
+    <h3>Mi Perfil</h3>
+    <div id="perfilUsuario">
+        <p>Debe iniciar sesión para ver su perfil</p>
+    </div>
+    <div id="formEditarPerfil" style="display:none;">
+        <h4>Editar Perfil</h4>
+        <input type="text" id="editNombre" placeholder="Nombre" />
+        <input type="tel" id="editTelefono" placeholder="Teléfono" />
+        <textarea id="editDireccion" placeholder="Dirección"></textarea>
+        <button onclick="actualizarPerfil()">Actualizar</button>
+        <button onclick="cancelarEdicion()">Cancelar</button>
+    </div>
+    <button id="btnEditarPerfil" onclick="editarPerfil()" style="display:none;">Editar Perfil</button>
+</div>
+
+<div id="usuarios-historial" class="sub-seccion">
+    <h3>Historial</h3>
+    <div class="historial-tabs">
+        <button onclick="mostrarHistorial('compras')">Compras</button>
+        <button onclick="mostrarHistorial('publicaciones')">Publicaciones</button>
+    </div>
+    <div id="historialCompras" class="historial-content"></div>
+    <div id="historialPublicaciones" class="historial-content"></div>
+</div>
+

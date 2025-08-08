@@ -1,0 +1,366 @@
+/* =============================================================================
+   CONFIGURACIÓN GLOBAL Y VARIABLES
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --color-primario: #007bff;
+    --color-secundario: #6c757d;
+    --color-exito: #28a745;
+    --color-peligro: #dc3545;
+    --color-fondo: #f4f7f9;
+    --color-superficie: rgba(255, 255, 255, 0.85);
+    --color-texto: #333;
+    --color-borde: #dee2e6;
+    --radio-borde: 8px;
+    --sombra-caja: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --fuente-principal: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+h2, h3, h4 {
+    font-weight: 600;
+}
+
+/* =============================================================================
+   CONTENEDOR DE LOGIN
+   ============================================================================= */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+}
+
+.login-card {
+    background: var(--color-superficie);
+    padding: 40px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-caja);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card h2 {
+    color: var(--color-primario);
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--color-secundario);
+    margin-bottom: 24px;
+}
+
+.login-card input {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =============================================================================
+   BARRA DE NAVEGACIÓN PRINCIPAL
+   ============================================================================= */
+
+.navbar {
+    background-color: var(--color-primario);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--sombra-caja);
+}
+
+.nav-links a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: var(--radio-borde);
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* =============================================================================
+   ESTADO DEL USUARIO Y LOGIN (EN NAVBAR)
+   ============================================================================= */
+
+.user-status {
+    display: flex;
+    align-items: center;
+}
+
+.login-section input {
+    margin-right: 8px;
+    width: 180px; /* Ancho ajustado */
+    padding: 10px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.user-info span {
+    margin-right: 16px;
+    font-weight: 500;
+}
+
+/* =============================================================================
+   CONTENEDORES Y SECCIONES
+   ============================================================================= */
+
+.seccion {
+    display: none;
+    padding: 24px;
+    margin: 24px;
+    background: var(--color-superficie);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-caja);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sub-navbar {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--color-borde);
+    margin-bottom: 24px;
+}
+
+.sub-navbar a {
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--color-secundario);
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.sub-navbar a.active,
+.sub-navbar a:hover {
+    color: var(--color-primario);
+    border-bottom-color: var(--color-primario);
+}
+
+.sub-seccion {
+    display: none;
+}
+
+/* =============================================================================
+   FORMULARIOS
+   ============================================================================= */
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radio-borde);
+    font-family: var(--fuente-principal);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 8px;
+}
+
+button[type="submit"], .btn-primario {
+    background-color: var(--color-primario);
+    color: white;
+}
+button[type="submit"]:hover, .btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: white;
+}
+.btn-secundario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.btn-peligro {
+    background-color: var(--color-peligro);
+    color: white;
+}
+.btn-peligro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* =============================================================================
+   TABLAS DE DATOS
+   ============================================================================= */
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+.tabla-datos th, .tabla-datos td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-datos thead th {
+    background-color: var(--color-fondo);
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+.tabla-datos tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* =============================================================================
+   COMPONENTES ESPECÍFICOS
+   ============================================================================= */
+
+/* Dashboard & Estadísticas */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.stat-card {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: var(--radio-borde);
+    text-align: center;
+    border: 1px solid var(--color-borde);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-caja);
+}
+
+.stat-card h4 {
+    color: var(--color-secundario);
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.stat-card span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+/* Lotes de Reventa */
+.lote-card {
+    background-color: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease;
+}
+
+.lote-card:hover {
+    box-shadow: var(--sombra-caja);
+}
+
+.lote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.lote-titulo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+.lote-precio {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-exito);
+}
+
+.lote-info p {
+    margin: 4px 0;
+    color: var(--color-secundario);
+}
+
+.lote-info strong {
+    color: var(--color-texto);
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .seccion {
+        margin: 16px;
+        padding: 16px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
